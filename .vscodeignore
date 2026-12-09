@@ -1,0 +1,13 @@
+.github/**
+src/**
+test/**
+out/**
+node_modules/**
+tsconfig.json
+**/*.map
+docs/src/**
+media/banner.svg
+media/architecture.svg
+media/safety.svg
+media/icon.svg
+README.ar.md

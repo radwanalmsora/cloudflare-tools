@@ -1,0 +1,122 @@
+{
+  "name": "cloudflare-tools",
+  "displayName": "Cloudflare Tools",
+  "description": "Manage Cloudflare DNS, SSL/TLS, cache, Workers, Pages, KV, D1 and R2 — and deploy with Wrangler — without leaving VS Code. (Unofficial)",
+  "version": "0.1.0",
+  "publisher": "RadwanAlmsora",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Debuggers", "Visualization"],
+  "keywords": ["cloudflare", "dns", "workers", "pages", "kv", "d1", "r2", "wrangler", "ssl", "cache"],
+  "main": "./dist/extension.js",
+  "extensionKind": ["workspace", "ui"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": "limited", "description": "Deploy and project analysis commands run Wrangler in the workspace; only use them in trusted folders." },
+    "virtualWorkspaces": false
+  },
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [{ "id": "cloudflareTools", "title": "Cloudflare Tools", "icon": "media/activity.svg" }]
+    },
+    "views": {
+      "cloudflareTools": [{ "id": "cloudflareTools.explorer", "name": "Cloudflare" }]
+    },
+    "viewsWelcome": [
+      {
+        "view": "cloudflareTools.explorer",
+        "contents": "Connect your Cloudflare account with an API Token.\n[Add API Token](command:cloudflareTools.setToken)\nCreate a token at dash.cloudflare.com/profile/api-tokens and grant only the permissions you need.",
+        "when": "!cloudflareTools.hasToken"
+      }
+    ],
+    "commands": [
+      { "command": "cloudflareTools.setToken", "title": "Add / Update API Token", "category": "Cloudflare" },
+      { "command": "cloudflareTools.switchProfile", "title": "Switch Profile", "category": "Cloudflare" },
+      { "command": "cloudflareTools.removeProfile", "title": "Remove Profile", "category": "Cloudflare" },
+      { "command": "cloudflareTools.switchAccount", "title": "Switch Account", "category": "Cloudflare" },
+      { "command": "cloudflareTools.refresh", "title": "Refresh", "category": "Cloudflare", "icon": "$(refresh)" },
+      { "command": "cloudflareTools.openDashboard", "title": "Open Dashboard", "category": "Cloudflare", "icon": "$(dashboard)" },
+      { "command": "cloudflareTools.openDns", "title": "DNS Manager", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openSsl", "title": "SSL/TLS Manager", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openCache", "title": "Cache & Performance", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openSecurity", "title": "Security Center", "category": "Cloudflare" },
+      { "command": "cloudflareTools.purgeMulti", "title": "Purge Cache on Multiple Zones", "category": "Cloudflare" },
+      { "command": "cloudflareTools.compareDns", "title": "Compare DNS Between Two Zones", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openKv", "title": "KV Manager", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openD1", "title": "D1 SQL Editor", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openPages", "title": "Pages Manager", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openApiExplorer", "title": "API Explorer", "category": "Cloudflare" },
+      { "command": "cloudflareTools.showWorker", "title": "Show Worker Details", "category": "Cloudflare" },
+      { "command": "cloudflareTools.deleteWorker", "title": "Delete Worker", "category": "Cloudflare" },
+      { "command": "cloudflareTools.createKv", "title": "Create KV Namespace", "category": "Cloudflare" },
+      { "command": "cloudflareTools.deleteKv", "title": "Delete KV Namespace", "category": "Cloudflare" },
+      { "command": "cloudflareTools.createD1", "title": "Create D1 Database", "category": "Cloudflare" },
+      { "command": "cloudflareTools.deleteD1", "title": "Delete D1 Database", "category": "Cloudflare" },
+      { "command": "cloudflareTools.createR2", "title": "Create R2 Bucket", "category": "Cloudflare" },
+      { "command": "cloudflareTools.deleteR2", "title": "Delete R2 Bucket", "category": "Cloudflare" },
+      { "command": "cloudflareTools.showR2", "title": "Show R2 Bucket Info", "category": "Cloudflare" },
+      { "command": "cloudflareTools.backupZone", "title": "Backup Zone (DNS + Settings)", "category": "Cloudflare" },
+      { "command": "cloudflareTools.backupAllZones", "title": "Backup All Zones", "category": "Cloudflare" },
+      { "command": "cloudflareTools.restoreZone", "title": "Restore Zone from Snapshot", "category": "Cloudflare" },
+      { "command": "cloudflareTools.openSnapshots", "title": "Reveal Snapshots Folder", "category": "Cloudflare" },
+      { "command": "cloudflareTools.analyzeProject", "title": "Analyze Project (Wrangler / Secrets / Bindings)", "category": "Cloudflare" },
+      { "command": "cloudflareTools.deployWorker", "title": "Deploy Worker (wrangler deploy)", "category": "Cloudflare" },
+      { "command": "cloudflareTools.devWorker", "title": "Run Worker Locally (wrangler dev)", "category": "Cloudflare" },
+      { "command": "cloudflareTools.tailWorker", "title": "Live Tail Worker Logs (wrangler tail)", "category": "Cloudflare" },
+      { "command": "cloudflareTools.deployPages", "title": "Deploy Pages Directory (wrangler pages deploy)", "category": "Cloudflare" },
+      { "command": "cloudflareTools.showOperations", "title": "Show Recent Operations", "category": "Cloudflare" }
+    ],
+    "menus": {
+      "view/title": [
+        { "command": "cloudflareTools.openDashboard", "when": "view == cloudflareTools.explorer", "group": "navigation@1" },
+        { "command": "cloudflareTools.refresh", "when": "view == cloudflareTools.explorer", "group": "navigation@2" },
+        { "command": "cloudflareTools.switchAccount", "when": "view == cloudflareTools.explorer", "group": "1_account@1" },
+        { "command": "cloudflareTools.switchProfile", "when": "view == cloudflareTools.explorer", "group": "1_account@2" },
+        { "command": "cloudflareTools.setToken", "when": "view == cloudflareTools.explorer", "group": "1_account@3" }
+      ],
+      "view/item/context": [
+        { "command": "cloudflareTools.backupZone", "when": "viewItem == zone", "group": "9_backup" },
+        { "command": "cloudflareTools.showWorker", "when": "viewItem == worker", "group": "1_main" },
+        { "command": "cloudflareTools.tailWorker", "when": "viewItem == worker", "group": "1_main" },
+        { "command": "cloudflareTools.deleteWorker", "when": "viewItem == worker", "group": "9_danger" },
+        { "command": "cloudflareTools.deleteKv", "when": "viewItem == kv", "group": "9_danger" },
+        { "command": "cloudflareTools.deleteD1", "when": "viewItem == d1", "group": "9_danger" },
+        { "command": "cloudflareTools.deleteR2", "when": "viewItem == r2", "group": "9_danger" },
+        { "command": "cloudflareTools.createKv", "when": "viewItem == cat-kv", "group": "1_main" },
+        { "command": "cloudflareTools.createD1", "when": "viewItem == cat-d1", "group": "1_main" },
+        { "command": "cloudflareTools.createR2", "when": "viewItem == cat-r2", "group": "1_main" }
+      ],
+      "commandPalette": [
+        { "command": "cloudflareTools.deleteWorker", "when": "false" },
+        { "command": "cloudflareTools.deleteKv", "when": "false" },
+        { "command": "cloudflareTools.deleteD1", "when": "false" },
+        { "command": "cloudflareTools.deleteR2", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Cloudflare Tools",
+      "properties": {
+        "cloudflareTools.autoRefreshSeconds": { "type": "number", "default": 0, "minimum": 0, "description": "Auto-refresh interval for the dashboard (seconds). 0 disables it." },
+        "cloudflareTools.snapshotBeforeDestructive": { "type": "boolean", "default": true, "description": "Offer a configuration snapshot before deleting DNS records." },
+        "cloudflareTools.wranglerCommand": { "type": "string", "default": "npx wrangler", "description": "Command used to run Wrangler." }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "typecheck": "tsc -p . --noEmit",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --format=cjs --target=node18 --minify",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --platform=node --format=cjs --target=node18 --sourcemap --watch",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  }
+}
