@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1200" height="300" fill="#0F1626"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FBAD41"/></marker></defs>
+  <text x="40" y="46" font-size="24" font-weight="700" fill="#fff">Safe by design: every destructive change goes through the same pipeline</text>
+  <g font-size="16" font-weight="700" fill="#0F1626" text-anchor="middle">
+    <rect x="40" y="90" width="170" height="110" rx="12" fill="#FBAD41"/><text x="125" y="140">You click</text><text x="125" y="162">Delete / Import</text>
+    <rect x="260" y="90" width="170" height="110" rx="12" fill="#FBAD41"/><text x="345" y="140">Analyze impact</text><text x="345" y="162">risk LOW · MED · HIGH</text>
+    <rect x="480" y="90" width="170" height="110" rx="12" fill="#FBAD41"/><text x="565" y="140">Preview &amp; confirm</text><text x="565" y="162">modal dialog</text>
+    <rect x="700" y="90" width="170" height="110" rx="12" fill="#FBAD41"/><text x="785" y="140">Snapshot</text><text x="785" y="162">restorable JSON</text>
+    <rect x="920" y="90" width="240" height="110" rx="12" fill="#FBAD41"/><text x="1040" y="140">Apply via API</text><text x="1040" y="162">+ operation log</text>
+  </g>
+  <g stroke="#FBAD41" stroke-width="3" marker-end="url(#a)"><path d="M212 145H256"/><path d="M432 145H476"/><path d="M652 145H696"/><path d="M872 145H916"/></g>
+  <text x="40" y="250" font-size="16" fill="#8B96AE">Confirmed issues and recommendations are reported separately — an optional setting that is off is never labelled a vulnerability.</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif">
+  <rect width="1200" height="560" fill="#0F1626"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FBAD41"/></marker></defs>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#fff">How Cloudflare Tools works</text>
+  <g fill="#1B2640" stroke="#33415F" stroke-width="2">
+    <rect x="40" y="100" width="250" height="360" rx="14"/><rect x="350" y="100" width="300" height="360" rx="14"/><rect x="720" y="100" width="200" height="130" rx="14"/><rect x="720" y="270" width="200" height="190" rx="14"/>
+  </g>
+  <rect x="960" y="100" width="200" height="360" rx="14" fill="#2A1C10" stroke="#F6821F" stroke-width="2"/>
+  <g fill="#fff" font-size="18" font-weight="700"><text x="60" y="136">VS Code UI</text><text x="370" y="136">Extension host (TypeScript)</text><text x="740" y="136">Your machine</text><text x="740" y="306">Secrets &amp; files</text><text x="980" y="136" fill="#FBAD41">Cloudflare</text></g>
+  <g fill="#C5CDDF" font-size="16">
+    <text x="60" y="176">• Explorer tree (zones,</text><text x="72" y="198">Workers, Pages, KV, D1, R2)</text>
+    <text x="60" y="236">• Webview panels:</text><text x="72" y="258">Dashboard · DNS · SSL/TLS</text><text x="72" y="280">Cache · Security · KV · D1</text><text x="72" y="302">Pages · API Explorer</text>
+    <text x="60" y="342">• Native confirmation</text><text x="72" y="364">dialogs for every change</text><text x="60" y="404">• Problems panel for</text><text x="72" y="426">project analysis</text>
+    <text x="370" y="176">CfApi client (fetch)</text><text x="370" y="198" fill="#8B96AE">pagination · errors · text/JSON</text>
+    <text x="370" y="248">Change Intelligence</text><text x="370" y="270" fill="#8B96AE">risk score before DNS delete</text>
+    <text x="370" y="320">Preview &amp; confirm</text><text x="370" y="342" fill="#8B96AE">diff of every PATCH / import</text>
+    <text x="370" y="392">Snapshots · Operation log</text><text x="370" y="414" fill="#8B96AE">DNS + settings JSON backups</text>
+    <text x="740" y="176">Wrangler CLI</text><text x="740" y="198" fill="#8B96AE">deploy · dev · tail</text>
+    <text x="740" y="346">SecretStorage (API tokens)</text><text x="740" y="388">Snapshots folder</text><text x="740" y="430">Your Worker project</text>
+    <text x="980" y="176">REST API v4</text><text x="980" y="206" fill="#8B96AE">/zones · /dns_records</text><text x="980" y="228" fill="#8B96AE">/settings · /purge_cache</text><text x="980" y="250" fill="#8B96AE">/workers · /pages</text><text x="980" y="272" fill="#8B96AE">/storage/kv · /d1</text><text x="980" y="294" fill="#8B96AE">/r2/buckets</text><text x="980" y="340">Live TLS probe &amp;</text><text x="980" y="362">cache headers are read</text><text x="980" y="384">directly from your site</text>
+  </g>
+  <g stroke="#FBAD41" stroke-width="3" fill="none" marker-end="url(#a)"><path d="M290 280H346"/><path d="M650 220H956"/><path d="M650 300H716"/><path d="M650 160H716"/></g>
+</svg>
