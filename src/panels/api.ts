@@ -16,7 +16,7 @@ export function openApiExplorer(st: State) {
       const r = await st.api.send(method, path, { query: q, body: json });
       st.log('api.' + method.toLowerCase(), path, r.ok, `HTTP ${r.status}`);
       let pretty = r.text; try { pretty = JSON.stringify(JSON.parse(r.text), null, 2); } catch { /* keep raw */ }
-      return { status: r.status, ok: r.ok, ms: Date.now() - t0, headers: Object.fromEntries(r.headers.entries()), body: pretty, url: r.url.replace(/\?.*$/, '') };
+      return { status: r.status, ok: r.ok, ms: Date.now() - t0, headers: (() => { const h: Record<string, string> = {}; r.headers.forEach((v, k) => { h[k] = v; }); return h; })(), body: pretty, url: r.url.replace(/\?.*$/, '') };
     },
     save: async ({ text, name }: { text: string; name: string }) => { await saveText(name, text, { JSON: ['json'] }); },
   });
