@@ -3,7 +3,7 @@
   "displayName": "Cloudflare Tools",
   "description": "Manage Cloudflare DNS, SSL/TLS, cache, Workers, Pages, KV, D1 and R2 — and deploy with Wrangler — without leaving VS Code. (Unofficial)",
   "version": "0.1.0",
-  "publisher": "cloudflare-tools-community",
+  "publisher": "RadwanAlmsora",
   "license": "MIT",
   "icon": "media/icon.png",
   "engines": { "vscode": "^1.85.0" },
